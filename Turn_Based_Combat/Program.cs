@@ -15,6 +15,7 @@ namespace Turn_Based_Combat
             int playerAttack = 5;
             int enemyAttack = 8;
             int healAmount = 5;
+            Random random = new Random();
 
             while(playerHp > 0 && enemyHp > 0)
             {
@@ -22,17 +23,23 @@ namespace Turn_Based_Combat
                 Console.WriteLine($"Player Hp: {playerHp} | Enemy HP: {enemyHp}");
                 Console.WriteLine("\nPress 'A' to attack or 'H' to heal.");
 
-                char choice = Console.ReadKey().KeyChar;
+                char choice = char.ToLower(Console.ReadKey().KeyChar);
 
                 if(choice == 'a')
                 {
                     enemyHp -= playerAttack;
                     Console.WriteLine($"\n\nPlayer attacks and deals {playerAttack} damage!");
                 }
-                else if(choice == 'h' && playerHp < 50)
+                else if(choice == 'h')
                 {
-                    playerHp += healAmount;
-                    Console.WriteLine($"\n\nPlayer's health restored by {healAmount}HP");
+                    int healed = Math.Min(healAmount, 50 - playerHp);
+                    playerHp += healed;
+                    Console.WriteLine($"\n\nPlayer's health restored by {healed}HP");
+                }
+                else
+                {
+                    Console.WriteLine("\n\nPlease press 'A' to attack or 'H' to heal.");
+                    continue;
                 }
 
                 if (enemyHp > 0)
@@ -40,19 +47,18 @@ namespace Turn_Based_Combat
                     Console.WriteLine("\n\n---Enemy---");
                     Console.WriteLine($"Enemy HP: {enemyHp} | Player Hp: {playerHp}");
 
-                    Random random = new Random();
-
                     int enemyChoice = random.Next(0, 2);
 
-                    if(enemyChoice == 0)
+                    if(enemyChoice == 0 || enemyHp >= 20)
                     {
                         playerHp -= enemyAttack;
                         Console.WriteLine($"\nEnemy attacks and deals {enemyAttack} damage!");
                     }
-                    else if (enemyHp < 20)
+                    else
                     {
-                        enemyHp += healAmount;
-                        Console.WriteLine($"\nEnemy's health restored by {healAmount}HP");
+                        int healed = Math.Min(healAmount, 20 - enemyHp);
+                        enemyHp += healed;
+                        Console.WriteLine($"\nEnemy's health restored by {healed}HP");
                     }
                 }
             }
